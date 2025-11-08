@@ -1,0 +1,179 @@
+@tailwind base;
+@tailwind components;
+@tailwind utilities;
+
+/* Definition of the design system. All colors, gradients, fonts, etc should be defined here. 
+All colors MUST be HSL.
+*/
+
+@layer base {
+  :root {
+    /* SolARise Design System - Nature-Forward Solar Dashboard */
+    
+    /* Backgrounds */
+    --background: 150 30% 96%; /* Soft mint base */
+    --foreground: 0 0% 25%; /* Warm charcoal */
+
+    /* Cards with subtle warmth */
+    --card: 0 0% 100%;
+    --card-foreground: 0 0% 25%;
+
+    --popover: 0 0% 100%;
+    --popover-foreground: 0 0% 25%;
+
+    /* Primary: Vibrant Amber (CTAs) */
+    --primary: 45 98% 50%; /* #FFB300 bright amber */
+    --primary-foreground: 0 0% 100%; /* White text */
+    --primary-hover: 38 100% 55%; /* Saffron hover */
+
+    /* Secondary: Deep Emerald Green */
+    --secondary: 155 56% 42%; /* #2F855A emerald */
+    --secondary-foreground: 0 0% 100%;
+
+    /* Muted states */
+    --muted: 150 25% 92%;
+    --muted-foreground: 0 0% 45%;
+
+    /* Accent: Terracotta warmth */
+    --accent: 20 61% 57%; /* #D97745 terracotta */
+    --accent-foreground: 0 0% 100%;
+
+    /* Accent Yellow: Sunlit highlights */
+    --accent-yellow: 54 96% 64%; /* #FDE047 sunlit yellow */
+    
+    /* Success/Forest Green for headings */
+    --forest-green: 155 80% 25%; /* Deep forest for headings */
+    
+    /* Focus/Interactive: Lime-teal glow */
+    --focus-ring: 165 70% 50%; /* Teal-lime for focus states */
+
+    --destructive: 0 84.2% 60.2%;
+    --destructive-foreground: 0 0% 100%;
+
+    --border: 150 20% 85%;
+    --input: 150 20% 90%;
+    --ring: 165 70% 50%; /* Focus ring in teal-lime */
+
+    --radius: 1rem; /* Organic rounded corners */
+
+    /* Gradients */
+    --gradient-sunrise: linear-gradient(135deg, hsl(150 30% 96%), hsl(195 70% 90%)); /* Mint → Sky Blue */
+    --gradient-card: linear-gradient(135deg, hsl(45 98% 50% / 0.1), hsl(155 56% 42% / 0.1)); /* Amber → Emerald subtle */
+    
+    /* Glassmorphism */
+    --glass-bg: hsl(0 0% 100% / 0.75);
+    --glass-border: hsl(0 0% 100% / 0.3);
+    
+    /* Shadows */
+    --shadow-soft: 0 4px 20px hsl(155 56% 42% / 0.08);
+    --shadow-glow: 0 0 30px hsl(45 98% 50% / 0.3);
+    --shadow-elevation: 0 10px 40px hsl(0 0% 0% / 0.1);
+
+    /* Transitions */
+    --transition-smooth: all 0.3s cubic-bezier(0.4, 0, 0.2, 1);
+  }
+
+  .dark {
+    --background: 155 25% 12%;
+    --foreground: 150 20% 95%;
+
+    --card: 155 20% 15%;
+    --card-foreground: 150 20% 95%;
+
+    --popover: 155 20% 15%;
+    --popover-foreground: 150 20% 95%;
+
+    --primary: 45 98% 55%;
+    --primary-foreground: 0 0% 10%;
+    --primary-hover: 38 100% 60%;
+
+    --secondary: 155 60% 45%;
+    --secondary-foreground: 0 0% 100%;
+
+    --muted: 155 20% 20%;
+    --muted-foreground: 150 15% 65%;
+
+    --accent: 20 61% 57%;
+    --accent-foreground: 0 0% 100%;
+
+    --accent-yellow: 54 96% 64%;
+    --forest-green: 155 70% 40%;
+    --focus-ring: 165 70% 55%;
+
+    --destructive: 0 62.8% 50%;
+    --destructive-foreground: 0 0% 100%;
+
+    --border: 155 20% 25%;
+    --input: 155 20% 20%;
+    --ring: 165 70% 55%;
+
+    --gradient-sunrise: linear-gradient(135deg, hsl(155 25% 12%), hsl(195 40% 20%));
+    --gradient-card: linear-gradient(135deg, hsl(45 98% 50% / 0.15), hsl(155 56% 42% / 0.15));
+    
+    --glass-bg: hsl(155 20% 15% / 0.75);
+    --glass-border: hsl(155 30% 30% / 0.3);
+  }
+}
+
+@layer base {
+  * {
+    @apply border-border;
+  }
+
+  body {
+    @apply text-foreground;
+    background: var(--gradient-sunrise);
+    min-height: 100vh;
+    font-family: 'Inter', system-ui, -apple-system, sans-serif;
+  }
+
+  h1, h2, h3, h4, h5, h6 {
+    @apply font-bold;
+    color: hsl(var(--forest-green));
+  }
+
+  h1 {
+    @apply text-4xl md:text-5xl;
+  }
+
+  h2 {
+    @apply text-3xl md:text-4xl;
+  }
+
+  h3 {
+    @apply text-2xl md:text-3xl;
+  }
+}
+
+@layer utilities {
+  .glassmorphic {
+    background: var(--glass-bg);
+    backdrop-filter: blur(12px);
+    border: 1px solid var(--glass-border);
+  }
+
+  .shadow-soft {
+    box-shadow: var(--shadow-soft);
+  }
+
+  .shadow-glow {
+    box-shadow: var(--shadow-glow);
+  }
+
+  .shadow-elevation {
+    box-shadow: var(--shadow-elevation);
+  }
+
+  .gradient-card {
+    background: var(--gradient-card);
+  }
+
+  .transition-smooth {
+    transition: var(--transition-smooth);
+  }
+
+  .focus-ring {
+    @apply ring-2 ring-offset-2;
+    ring-color: hsl(var(--focus-ring));
+  }
+}
